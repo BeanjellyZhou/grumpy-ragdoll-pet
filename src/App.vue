@@ -110,13 +110,13 @@ function playTone(type: 'key' | 'purr' | 'angry' | 'happy') {
 }
 
 function spawnParticle(isLeft: boolean, rage: boolean) {
-  const texts = rage ? ['💢', '⚡', '啪啪!', '暴走!', '嗒嗒!'] : ['啪!', '嗒!', '✦', '💢'];
+  const texts = rage ? ['💢', '⚡', 'CLACK!', 'RAGE!', 'TAP!'] : ['TAP!', 'CLACK!', '✦', '💢'];
   const id = ++particleSeq;
   particles.value.push({
     id,
     text: texts[Math.floor(Math.random() * texts.length)],
-    left: (isLeft ? 68 : 158) + (Math.random() * 22 - 11),
-    bottom: 52 + Math.random() * 14,
+    left: (isLeft ? 42 : 112) + (Math.random() * 16 - 8),
+    bottom: 36 + Math.random() * 12,
     tx: Math.round(Math.random() * 30 - 15),
     rot: Math.round(Math.random() * 24 - 12),
     rage,
@@ -232,7 +232,7 @@ async function toggleAlwaysOnTop() {
   alwaysOnTop.value = !alwaysOnTop.value;
   await appWindow.setAlwaysOnTop(alwaysOnTop.value);
   showMenu.value = false;
-  showBubble(alwaysOnTop.value ? '已恢复始终置顶！' : '已取消置顶', 1600);
+  showBubble(alwaysOnTop.value ? 'Pinned on top!' : 'Unpinned', 1600);
 }
 
 function handleMouseDown(e: MouseEvent) {
@@ -302,7 +302,7 @@ function handlePetClick(relY: number) {
   } else {
     playTone('angry');
     triggerTempState('furious', 2200, true);
-    showBubble('不熟别碰我肚皮！先喂小鱼干！', 2400);
+    showBubble('Hands off! Treats first!', 2400);
   }
 }
 
@@ -325,7 +325,7 @@ onMounted(async () => {
   rafId = requestAnimationFrame(animateEyes);
   scheduleBlink();
   resetInactivityTimers();
-  showBubble('哼，本喵上线了，敢摸鱼就盯着你。', 2600);
+  showBubble('Hmph. Watching you now.', 2600);
 
   unlisteners.push(
     await appWindow.onMoved(async () => {
@@ -370,7 +370,7 @@ onMounted(async () => {
       spawnParticle(typingStep.value === 1, rage);
 
       if (isNewTyping) {
-        showBubble(rage ? '键盘都要敲冒烟了！！' : pickLine('typing'), 1800);
+        showBubble(rage ? 'Keyboard is smoking!!' : pickLine('typing'), 1800);
       }
 
       resetInactivityTimers();
@@ -504,21 +504,21 @@ onUnmounted(() => {
         />
       </div>
 
-      <img :src="activeSpriteSrc" class="pet-sprite" draggable="false" alt="暴躁布偶" />
+      <img :src="activeSpriteSrc" class="pet-sprite" draggable="false" alt="Grumpy Ragdoll" />
     </div>
 
     <Transition name="pop">
       <div v-if="showMenu" class="context-menu" @mousedown.stop>
-        <div class="menu-header">好感度 {{ affection }}%</div>
-        <button @click="feedTreats">🐟 喂小鱼干</button>
-        <button @click="goNap">💤 哄它打瞌睡</button>
+        <div class="menu-header">Affection {{ affection }}%</div>
+        <button @click="feedTreats">🐟 Feed Treats</button>
+        <button @click="goNap">💤 Nap Time</button>
         <button @click="soundEnabled = !soundEnabled">
-          {{ soundEnabled ? '🔊 关闭音效' : '🔇 开启音效' }}
+          {{ soundEnabled ? '🔊 Mute Sound' : '🔇 Unmute' }}
         </button>
         <button @click="toggleAlwaysOnTop">
-          {{ alwaysOnTop ? '📌 取消置顶' : '📌 恢复置顶' }}
+          {{ alwaysOnTop ? '📌 Unpin Top' : '📌 Pin on Top' }}
         </button>
-        <button @click="showMenu = false">✕ 关闭菜单</button>
+        <button @click="showMenu = false">✕ Close</button>
       </div>
     </Transition>
   </div>
@@ -543,8 +543,8 @@ onUnmounted(() => {
 
 .sprite-box {
   position: relative;
-  width: 224px;
-  height: 224px;
+  width: 150px;
+  height: 150px;
   pointer-events: none;
   filter: drop-shadow(0 6px 10px rgba(60, 40, 28, 0.2));
   transform-origin: center bottom;
@@ -600,12 +600,12 @@ onUnmounted(() => {
   top: 6px;
   left: 50%;
   transform: translateX(-50%);
-  max-width: 230px;
-  padding: 6px 12px;
+  max-width: 168px;
+  padding: 4px 10px;
   border-radius: 14px;
   background: rgba(45, 38, 34, 0.92);
   color: #fffaf5;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   text-align: center;
   pointer-events: none;
@@ -632,8 +632,8 @@ onUnmounted(() => {
 
 .context-menu {
   position: absolute;
-  right: 12px;
-  bottom: 20px;
+  right: 8px;
+  bottom: 12px;
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -659,8 +659,8 @@ onUnmounted(() => {
   border: none;
   background: transparent;
   color: #4a3525;
-  font-size: 12px;
-  padding: 5px 10px;
+  font-size: 11px;
+  padding: 4px 8px;
   border-radius: 6px;
   cursor: pointer;
   text-align: left;

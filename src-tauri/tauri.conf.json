@@ -14,9 +14,9 @@
     "windows": [
       {
         "label": "pet",
-        "title": "暴躁布偶",
-        "width": 260,
-        "height": 280,
+        "title": "Grumpy Ragdoll",
+        "width": 180,
+        "height": 200,
         "resizable": false,
         "decorations": false,
         "transparent": true,

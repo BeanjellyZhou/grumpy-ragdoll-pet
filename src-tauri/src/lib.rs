@@ -44,18 +44,18 @@ pub fn run() {
             });
 
             // 2. 构建系统托盘菜单
-            let feed_i = MenuItem::with_id(app, "feed", "喂小鱼干", true, None::<&str>)?;
-            let nap_i = MenuItem::with_id(app, "nap", "哄它打瞌睡", true, None::<&str>)?;
+            let feed_i = MenuItem::with_id(app, "feed", "Feed Treats", true, None::<&str>)?;
+            let nap_i = MenuItem::with_id(app, "nap", "Nap Time", true, None::<&str>)?;
             let pass_through_i = CheckMenuItem::with_id(
                 app,
                 "pass_through",
-                "鼠标穿透（防误触）",
+                "Click-through Mode",
                 true,
                 false,
                 None::<&str>,
             )?;
-            let toggle_i = MenuItem::with_id(app, "toggle", "显示 / 隐藏", true, None::<&str>)?;
-            let quit_i = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
+            let toggle_i = MenuItem::with_id(app, "toggle", "Show / Hide", true, None::<&str>)?;
+            let quit_i = MenuItem::with_id(app, "quit", "Quit", true, None::<&str>)?;
 
             let menu = Menu::with_items(
                 app,

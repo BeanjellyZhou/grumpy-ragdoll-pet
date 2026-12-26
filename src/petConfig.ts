@@ -134,7 +134,7 @@ export const PET_STATES: Record<PetState, StateMeta> = {
     irisL: '/pet/main_iris_l.png',
     irisR: '/pet/main_iris_r.png',
     eyes: EYE_META.main,
-    lines: ['盯着你呢，别摸鱼。', '哼，鼠标乱晃什么？'],
+    lines: ['Watching you. No slacking.', 'Hmph. Stop waving that cursor.'],
     animClass: 'anim-breathe',
   },
   idle: {
@@ -143,12 +143,12 @@ export const PET_STATES: Record<PetState, StateMeta> = {
     irisL: '/pet/idle_iris_l.png',
     irisR: '/pet/idle_iris_r.png',
     eyes: EYE_META.idle,
-    lines: ['无聊死了…', '还不来陪本喵？', '切。'],
+    lines: ['So bored...', 'Aren\'t you gonna pet me?', 'Tch.'],
     animClass: 'anim-breathe',
   },
   dragged: {
     image: '/pet/dragged.png',
-    lines: ['放开我！', '大胆！居然敢拎本喵！'],
+    lines: ['Put me down!', 'How dare you pick me up!'],
     animClass: 'anim-swing',
   },
   typing: {
@@ -157,32 +157,32 @@ export const PET_STATES: Record<PetState, StateMeta> = {
     irisL: '/pet/typing_iris_l.png',
     irisR: '/pet/typing_iris_r.png',
     eyes: EYE_META.typing,
-    lines: ['敲得比你快！', '啪啪啪啪！嗒嗒嗒！', '别停，继续写！'],
+    lines: ['Typing faster than you!', 'Clack clack clack!', 'Don\'t stop, keep going!'],
     animClass: 'anim-typing',
   },
   petting: {
     image: '/pet/petting.png',
-    lines: ['哼…还挺舒服', '手法勉强及格吧…'],
+    lines: ['Hmph... not bad.', 'Acceptable petting technique...'],
     animClass: 'anim-purr',
   },
   furious: {
     image: '/pet/furious.png',
-    lines: ['别点我！', '再戳就咬你了！', '烦死了走开！'],
+    lines: ['Stop poking me!', 'One more poke and I bite!', 'Leave me alone!'],
     animClass: 'anim-shake',
   },
   treats: {
     image: '/pet/treats.png',
-    lines: ['再来一条嘛', '看在小鱼干的份上原谅你了'],
+    lines: ['Gimme another one!', 'I forgive you for the treats.'],
     animClass: 'anim-bounce',
   },
   belly: {
     image: '/pet/belly.png',
-    lines: ['就准摸一下下', '只给摸肚子三秒钟哦'],
+    lines: ['Just ONE quick rub.', '3 seconds max, hooman.'],
     animClass: 'anim-purr',
   },
   nap: {
     image: '/pet/nap.png',
-    lines: ['呼噜噜...', 'Zzz…小鱼干…'],
+    lines: ['Purrr...', 'Zzz... fishies...'],
     animClass: 'anim-nap',
   },
 };
